@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ohio Community Health Risk Prioritization Dashboard</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">County-level decision support</p>
+        <h1>Ohio Community Health Risk Prioritization Dashboard</h1>
+      </div>
+      <div class="header-controls">
+        <label for="outcomeSelect">Health outcome</label>
+        <select id="outcomeSelect"></select>
+      </div>
+    </header>
+
+    <main class="dashboard-shell">
+      <section class="notice" aria-label="Interpretation notice">
+        Results represent predictive associations at the county level and should not be interpreted as causal relationships or individual health risk.
+      </section>
+
+      <section class="kpi-grid" id="kpiGrid" aria-label="Outcome summary"></section>
+
+      <section class="main-grid">
+        <section class="map-panel" aria-label="Ohio county priority map">
+          <div class="section-heading">
+            <div>
+              <h2>Health Priority Map</h2>
+              <p id="mapSubtitle"></p>
+            </div>
+            <div class="segmented" role="group" aria-label="Map mode">
+              <button type="button" class="active" data-map-mode="observed">Observed</button>
+              <button type="button" data-map-mode="predicted">Predicted</button>
+              <button type="button" data-map-mode="error">Error</button>
+            </div>
+          </div>
+          <div class="map-wrap">
+            <svg id="ohioMap" viewBox="0 0 720 620" role="img" aria-label="Ohio county map"></svg>
+            <aside class="map-detail" id="mapDetail"></aside>
+          </div>
+          <div class="legend" id="mapLegend"></div>
+        </section>
+
+        <section class="explain-panel" aria-label="Model explanation">
+          <div class="section-heading">
+            <div>
+              <h2>Model Explanation</h2>
+              <p>Group permutation importance from all-modality models.</p>
+            </div>
+          </div>
+          <div id="importanceChart" class="importance-chart"></div>
+          <div class="research-note">
+            SDI/SDoH is the most stable signal in 5 of 6 health outcomes. Satellite image embeddings do not provide consistent county-level improvement, so the dashboard does not claim multimodal models are always better.
+          </div>
+        </section>
+      </section>
+
+      <section class="table-panel" aria-label="County ranking">
+        <div class="section-heading table-heading">
+          <div>
+            <h2>County Ranking</h2>
+            <p id="rankingSubtitle"></p>
+          </div>
+          <div class="table-actions">
+            <input id="countySearch" type="search" placeholder="Search county" />
+            <select id="priorityFilter" aria-label="Priority filter">
+              <option value="all">All priorities</option>
+              <option value="Critical priority">Critical priority</option>
+              <option value="High risk">High risk</option>
+              <option value="Moderate risk">Moderate risk</option>
+              <option value="Low risk">Low risk</option>
+            </select>
+            <select id="topFilter" aria-label="Top risk filter">
+              <option value="all">All counties</option>
+              <option value="top10">Top 10%</option>
+              <option value="top20">Top 20%</option>
+            </select>
+            <button type="button" id="downloadCsv">Download CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><button type="button" data-sort="observed_rank">Rank</button></th>
+                <th><button type="button" data-sort="county">County</button></th>
+                <th><button type="button" data-sort="observed_value">Observed risk</button></th>
+                <th><button type="button" data-sort="predicted_value">Predicted risk</button></th>
+                <th><button type="button" data-sort="observed_percentile">Risk percentile</button></th>
+                <th><button type="button" data-sort="observed_priority">Priority</button></th>
+              </tr>
+            </thead>
+            <tbody id="rankingBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="detail-panel" aria-label="County detail">
+        <div class="section-heading">
+          <div>
+            <h2 id="countyDetailTitle">County Detail</h2>
+            <p id="countyDetailSubtitle">Select a county from the map or ranking table.</p>
+          </div>
+        </div>
+        <div id="countyDetail" class="county-detail-empty"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
