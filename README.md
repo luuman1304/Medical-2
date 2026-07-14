@@ -30,6 +30,23 @@ cd web
 npm run check
 ```
 
+or from the repository root:
+
+```bash
+npm run build
+npm run check
+```
+
+## Deploy on Vercel
+
+The website source lives in `web/`, so Vercel is configured by `vercel.json` at the repository root:
+
+- Build command: `npm run build`
+- Output directory: `web`
+- Framework preset: Other
+
+Do not set the Vercel root directory to `web` unless you also update the build command and output directory.
+
 ## Data note
 
 The website uses static web-ready data under `web/public/data/`. Results represent predictive associations at the county level and should not be interpreted as causal relationships or individual health risk.

@@ -1,0 +1,11 @@
+{
+  "name": "medical-2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build_dashboard_data.py",
+    "check": "node --check web/src/main.js",
+    "dev": "python3 -m http.server 3000 -d web"
+  }
+}
